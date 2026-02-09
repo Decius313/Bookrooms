@@ -1,0 +1,3319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICE Suite | Room Booking System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;500;600;700&display=swap">
+    <style>
+        /* Monster Hunter Iceborne Inspired Corporate Theme */
+        :root {
+            /* Monster Hunter Iceborne Color Palette - Corporate Adaptation */
+            --mh-dark: #0a0e17;        /* Deep space blue - main background */
+            --mh-deep: #121b2f;         /* Midnight navy - cards/containers */
+            --mh-medium: #1d2b4e;       /* Steel blue - accents */
+            --mh-light: #2a3d6c;        /* Glacier blue - highlights */
+            --mh-accent: #4a6fa5;       /* Frost blue - primary accent */
+            --mh-gold: #d4af37;         /* Ancient gold - secondary accent */
+            --mh-ice: #8fb8de;          /* Ice blue - tertiary accent */
+            --mh-text: #e8eef7;         /* Snow white - main text */
+            --mh-text-secondary: #9ab5d9; /* Frosted blue - secondary text */
+            --mh-border: #354b7a;       /* Deep sea - borders */
+            --mh-success: #5cb85c;      /* Forest green - success */
+            --mh-warning: #f0ad4e;      /* Amber - warning */
+            --mh-error: #d9534f;        /* Crimson - error */
+            
+            /* Banner Colors */
+            --primary-blue: #0078d4;
+            --dark-bg: #000a1f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', 'Segoe UI', sans-serif;
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 40, 83, 0.5) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(0, 119, 182, 0.4) 0%, transparent 20%),
+                radial-gradient(circle at 50% 50%, rgba(0, 180, 219, 0.2) 0%, transparent 30%);
+        }
+
+        /* Animated background elements */
+        .background-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .floating-element {
+            position: absolute;
+            opacity: 0.1;
+            animation: floatAround 20s infinite linear;
+        }
+
+        .floating-circle {
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--primary-blue), transparent);
+        }
+
+        .floating-square {
+            border-radius: 4px;
+            background: linear-gradient(45deg, var(--primary-blue), #00bcf2);
+            transform: rotate(45deg);
+        }
+
+        .floating-hexagon {
+            background: linear-gradient(45deg, #00bcf2, var(--primary-blue));
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+        }
+
+        .data-stream {
+            position: absolute;
+            width: 2px;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, var(--primary-blue), transparent);
+            animation: dataFlow 3s infinite linear;
+        }
+
+        @keyframes floatAround {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-100vh) rotate(360deg); }
+        }
+
+        @keyframes dataFlow {
+            0% { transform: translateY(-100px); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+
+        /* Monster Hunter Inspired Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            color: var(--mh-text);
+            margin-bottom: 1rem;
+        }
+
+        p {
+            font-size: 1.1rem;
+            color: var(--mh-text-secondary);
+            line-height: 1.7;
+        }
+
+        /* Hero Banner - Monster Hunter Style */
+        .hero-banner {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-header {
+            padding: 2rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 2px solid var(--mh-ice);
+            box-shadow: 0 0 20px rgba(143, 184, 222, 0.5);
+            filter: drop-shadow(0 0 15px rgba(143, 184, 222, 0.7));
+            animation: pulseGlow 2s infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            from { filter: drop-shadow(0 0 10px rgba(143, 184, 222, 0.5)); box-shadow: 0 0 15px rgba(143, 184, 222, 0.3); }
+            to { filter: drop-shadow(0 0 20px rgba(143, 184, 222, 0.8)); box-shadow: 0 0 25px rgba(143, 184, 222, 0.5); }
+        }
+
+        .logo-text {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--mh-text), var(--mh-ice));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 10px rgba(143, 184, 222, 0.3);
+        }
+
+        /* Date/Time Display */
+        .datetime-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            background: rgba(0, 40, 80, 0.8);
+            padding: 15px 25px;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 150, 199, 0.6);
+            box-shadow: 
+                0 0 20px rgba(0, 120, 212, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            min-width: 220px;
+            backdrop-filter: blur(10px);
+        }
+
+        .date-display {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #a0d2ff;
+            margin-bottom: 5px;
+        }
+
+        .time-display {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #00bcf2;
+            letter-spacing: 1px;
+            font-variant-numeric: tabular-nums;
+            text-shadow: 0 0 10px rgba(0, 188, 242, 0.5);
+        }
+
+        /* Hero Content - Centered Login (Modified for better positioning) */
+        .hero-content {
+            flex: 1;
+            display: flex;
+            align-items: flex-start; /* Changed from center to flex-start */
+            justify-content: center;
+            padding: 2rem 3rem; /* Reduced top padding */
+            position: relative;
+            z-index: 10;
+        }
+
+        .booking-container {
+            background: rgba(18, 27, 47, 0.9);
+            backdrop-filter: blur(15px);
+            border-radius: 16px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 500px;
+            border: 1px solid var(--mh-border);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.5),
+                0 0 80px rgba(74, 111, 165, 0.2);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            margin-top: 2rem; /* Added margin to bring it higher */
+        }
+
+        .booking-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .booking-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff, #a0d2ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 120, 212, 0.3);
+            letter-spacing: -0.5px;
+            margin-bottom: 1rem;
+        }
+
+        .booking-subtitle {
+            color: var(--mh-text-secondary);
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+
+        /* Monster Hunter Style Form */
+        .mh-form-group {
+            margin-bottom: 1.8rem;
+            position: relative;
+        }
+
+        .mh-form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--mh-text-secondary);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .mh-form-input, .mh-form-select, .mh-form-textarea {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            background: rgba(29, 43, 78, 0.6);
+            border: 2px solid var(--mh-border);
+            border-radius: 6px;
+            color: var(--mh-text);
+            font-size: 1.1rem;
+            font-family: 'Rajdhani', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .mh-form-input:focus, .mh-form-select:focus, .mh-form-textarea:focus {
+            outline: none;
+            border-color: var(--mh-accent);
+            box-shadow: 
+                0 0 0 3px rgba(74, 111, 165, 0.2),
+                inset 0 0 20px rgba(74, 111, 165, 0.1);
+            background: rgba(29, 43, 78, 0.8);
+        }
+
+        .mh-form-input::placeholder, .mh-form-textarea::placeholder {
+            color: rgba(154, 181, 217, 0.5);
+        }
+
+        .mh-form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* Monster Hunter Style Buttons */
+        .mh-btn {
+            padding: 0.8rem 2rem;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mh-btn-primary {
+            background: linear-gradient(135deg, var(--mh-accent), var(--mh-medium));
+            color: var(--mh-text);
+            border: 1px solid var(--mh-border);
+        }
+
+        .mh-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 5px 15px rgba(74, 111, 165, 0.4),
+                0 0 20px rgba(143, 184, 222, 0.3) inset;
+        }
+
+        .mh-btn-secondary {
+            background: transparent;
+            color: var(--mh-text);
+            border: 2px solid var(--mh-border);
+        }
+
+        .mh-btn-secondary:hover {
+            background: rgba(74, 111, 165, 0.1);
+            border-color: var(--mh-accent);
+            transform: translateY(-2px);
+        }
+
+        .mh-btn-gold {
+            background: linear-gradient(135deg, var(--mh-gold), #b8941f);
+            color: var(--mh-dark);
+            font-weight: 700;
+        }
+
+        .mh-btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .mh-btn-success {
+            background: linear-gradient(135deg, var(--mh-success), #4cae4c);
+            color: var(--mh-text);
+        }
+
+        .mh-btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(92, 184, 92, 0.4);
+        }
+
+        .mh-btn-danger {
+            background: linear-gradient(135deg, var(--mh-error), #c9302c);
+            color: var(--mh-text);
+        }
+
+        .mh-btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(217, 83, 79, 0.4);
+        }
+
+        /* Divider - Monster Hunter Style */
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 2rem 0;
+            color: var(--mh-text-secondary);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--mh-border), transparent);
+        }
+
+        .divider span {
+            padding: 0 1rem;
+        }
+
+        /* Form Actions */
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .auth-actions {
+            display: flex;
+            justify-content: center;
+            margin-top: auto;
+            padding-top: 2rem;
+        }
+
+        .auth-actions .mh-btn {
+            width: 100%;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 14, 23, 0.95);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                backdrop-filter: blur(0px);
+            }
+            to {
+                opacity: 1;
+                backdrop-filter: blur(5px);
+            }
+        }
+
+        .modal-content {
+            background: var(--mh-deep);
+            border: 1px solid var(--mh-border);
+            border-radius: 12px;
+            padding: 2.5rem;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: var(--mh-text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close-modal:hover {
+            color: var(--mh-text);
+            background: rgba(74, 111, 165, 0.1);
+        }
+
+        /* Dashboard Styles (Initially Hidden) */
+        .dashboard {
+            display: none;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .dashboard.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Dashboard Header */
+        .dashboard-header {
+            padding: 2rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(90deg, 
+                #001433 0%, 
+                #002b5c 30%, 
+                #005a9e 70%, 
+                var(--primary-blue) 100%);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .dashboard-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.1), 
+                transparent);
+            animation: shimmer 4s infinite;
+        }
+
+        @keyframes shimmer {
+            100% { left: 100%; }
+        }
+
+        .welcome-message {
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff, #a0d2ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 120, 212, 0.3);
+        }
+
+        /* Dashboard Content */
+        .dashboard-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--mh-deep), rgba(29, 43, 78, 0.8));
+            border: 1px solid var(--mh-border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 10px 20px rgba(0, 0, 0, 0.3),
+                0 0 30px rgba(74, 111, 165, 0.2);
+            border-color: var(--mh-accent);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--mh-text);
+            margin: 1rem 0;
+        }
+
+        .stat-label {
+            color: var(--mh-text-secondary);
+        }
+
+        /* Calendar Styles */
+        .calendar-container {
+            background: var(--mh-deep);
+            border: 1px solid var(--mh-border);
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .current-month {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--mh-text);
+            min-width: 200px;
+            text-align: center;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1px;
+            background: var(--mh-border);
+            border: 1px solid var(--mh-border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .calendar-day-header {
+            background: var(--mh-medium);
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+            color: var(--mh-text);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .calendar-day {
+            background: var(--mh-deep);
+            padding: 1rem;
+            min-height: 100px;
+            border: 1px solid var(--mh-border);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .calendar-day:hover {
+            background: var(--mh-medium);
+        }
+
+        .calendar-day.today {
+            background: rgba(74, 111, 165, 0.2);
+            border: 2px solid var(--mh-accent);
+        }
+
+        .calendar-day.selected {
+            background: var(--mh-accent);
+            color: var(--mh-text);
+        }
+
+        .calendar-day.other-month {
+            color: var(--mh-text-secondary);
+            background: rgba(18, 27, 47, 0.5);
+        }
+
+        .day-number {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .day-events {
+            font-size: 0.8rem;
+            color: var(--mh-text-secondary);
+        }
+
+        .day-events .event {
+            background: var(--mh-success);
+            color: var(--mh-text);
+            padding: 2px 6px;
+            border-radius: 2px;
+            margin-top: 2px;
+            font-size: 0.75rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* Booking Form */
+        .booking-form-container {
+            background: rgba(18, 27, 47, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 2.5rem;
+            border: 1px solid var(--mh-border);
+            margin-bottom: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .flex-time-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .time-input-wrapper {
+            position: relative;
+        }
+
+        .time-input-wrapper::after {
+            content: attr(data-label);
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--mh-text-secondary);
+            font-size: 0.9rem;
+            pointer-events: none;
+        }
+
+        .duration-display {
+            text-align: center;
+            color: var(--mh-text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            font-weight: 600;
+        }
+
+        .duration-display span {
+            color: var(--mh-accent);
+        }
+
+        .conflict-warning {
+            display: none;
+            margin: 1rem 0;
+            padding: 1rem;
+            background: rgba(217, 83, 79, 0.1);
+            border-left: 4px solid var(--mh-error);
+            border-radius: 4px;
+            animation: shake 0.5s ease;
+        }
+
+        .conflict-warning.show {
+            display: block;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        /* User Management */
+        .user-management-actions {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .user-card {
+            background: var(--mh-deep);
+            border: 1px solid var(--mh-border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .user-card:hover {
+            border-color: var(--mh-accent);
+            transform: translateY(-2px);
+        }
+
+        .user-info {
+            flex: 1;
+        }
+
+        .user-info h4 {
+            color: var(--mh-text);
+            margin-bottom: 0.5rem;
+        }
+
+        .user-meta {
+            display: flex;
+            gap: 1rem;
+            color: var(--mh-text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .view-btn {
+            background: var(--mh-success);
+            color: var(--mh-text);
+        }
+
+        .view-btn:hover {
+            background: #4cae4c;
+        }
+
+        .delete-btn {
+            background: var(--mh-error);
+            color: var(--mh-text);
+        }
+
+        .delete-btn:hover {
+            background: #c9302c;
+        }
+
+        /* Recent Activity with Timestamp */
+        .recent-activity {
+            background: var(--mh-deep);
+            border: 1px solid var(--mh-border);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-timestamp {
+            color: var(--mh-text-secondary);
+            font-size: 0.8rem;
+            font-family: 'Segoe UI', monospace;
+        }
+
+        /* Manage Bookings Table */
+        .bookings-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        .bookings-table th {
+            padding: 1rem;
+            text-align: left;
+            color: var(--mh-text-secondary);
+            border-bottom: 1px solid var(--mh-border);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .bookings-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--mh-border);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-pending {
+            background: rgba(240, 173, 78, 0.15);
+            color: var(--mh-warning);
+            border: 1px solid rgba(240, 173, 78, 0.3);
+        }
+
+        .status-approved {
+            background: rgba(92, 184, 92, 0.15);
+            color: var(--mh-success);
+            border: 1px solid rgba(92, 184, 92, 0.3);
+        }
+
+        .status-rejected {
+            background: rgba(217, 83, 79, 0.15);
+            color: var(--mh-error);
+            border: 1px solid rgba(217, 83, 79, 0.3);
+        }
+
+        .status-cancelled {
+            background: rgba(153, 153, 153, 0.15);
+            color: #999;
+            border: 1px solid rgba(153, 153, 153, 0.3);
+        }
+
+        /* Tabs */
+        .dashboard-tabs {
+            display: flex;
+            gap: 1px;
+            background: var(--mh-border);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 1rem 2rem;
+            background: var(--mh-medium);
+            border: none;
+            color: var(--mh-text-secondary);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            background: var(--mh-light);
+            color: var(--mh-text);
+        }
+
+        .tab-btn.active {
+            background: var(--mh-accent);
+            color: var(--mh-text);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-header {
+                padding: 1.5rem;
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .hero-content {
+                padding: 1rem 1.5rem; /* Reduced padding for mobile */
+            }
+
+            .booking-container {
+                padding: 2rem;
+                margin-top: 1rem; /* Reduced margin for mobile */
+            }
+
+            .booking-title {
+                font-size: 2.2rem;
+            }
+
+            .logo-text {
+                font-size: 2rem;
+            }
+
+            .logo-img {
+                width: 50px;
+                height: 50px;
+            }
+
+            .datetime-container {
+                min-width: 200px;
+            }
+
+            .welcome-message {
+                font-size: 2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .calendar-grid {
+                grid-template-columns: repeat(7, 1fr);
+            }
+
+            .calendar-day {
+                padding: 0.5rem;
+                min-height: 80px;
+            }
+
+            .dashboard-tabs {
+                flex-direction: column;
+            }
+
+            .flex-time-container {
+                grid-template-columns: 1fr;
+            }
+
+            .user-card {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .user-actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .booking-title {
+                font-size: 1.8rem;
+            }
+
+            .time-display {
+                font-size: 1.7rem;
+            }
+
+            .datetime-container {
+                min-width: auto;
+                padding: 12px 20px;
+            }
+
+            .auth-actions {
+                width: 100%;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--mh-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--mh-medium);
+            border-radius: 5px;
+            border: 2px solid var(--mh-dark);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--mh-accent);
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated background elements -->
+    <div class="background-elements" id="background-elements"></div>
+
+    <!-- Registration Modal -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeRegisterModal">&times;</button>
+            
+            <div class="booking-header" style="margin-bottom: 1.5rem;">
+                <h2 class="booking-title">CREATE ACCOUNT</h2>
+                <p class="booking-subtitle">Register for ICE Room Booking access</p>
+            </div>
+
+            <form id="registerForm">
+                <div class="mh-form-group">
+                    <label class="mh-form-label" for="regName">
+                        <i class="fas fa-id-card"></i> FULL NAME
+                    </label>
+                    <input type="text" 
+                           id="regName" 
+                           class="mh-form-input" 
+                           placeholder="Enter your full name"
+                           required>
+                </div>
+
+                <div class="mh-form-group">
+                    <label class="mh-form-label" for="regEmail">
+                        <i class="fas fa-envelope"></i> CORPORATE EMAIL
+                    </label>
+                    <input type="email" 
+                           id="regEmail" 
+                           class="mh-form-input" 
+                           placeholder="name@company.com"
+                           required>
+                </div>
+
+                <div class="mh-form-group">
+                    <label class="mh-form-label" for="regUsername">
+                        <i class="fas fa-user"></i> USERNAME
+                    </label>
+                    <input type="text" 
+                           id="regUsername" 
+                           class="mh-form-input" 
+                           placeholder="Choose a username"
+                           required>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="mh-form-group">
+                        <label class="mh-form-label" for="regPassword">
+                            <i class="fas fa-lock"></i> PASSWORD
+                        </label>
+                        <input type="password" 
+                               id="regPassword" 
+                               class="mh-form-input" 
+                               placeholder="Minimum 8 characters"
+                               required>
+                    </div>
+
+                    <div class="mh-form-group">
+                        <label class="mh-form-label" for="regConfirmPassword">
+                            <i class="fas fa-lock"></i> CONFIRM
+                        </label>
+                        <input type="password" 
+                               id="regConfirmPassword" 
+                               class="mh-form-input" 
+                               placeholder="Confirm password"
+                               required>
+                    </div>
+                </div>
+
+                <div class="mh-form-group">
+                    <label class="mh-form-label" for="regDepartment">
+                        <i class="fas fa-building"></i> DEPARTMENT
+                    </label>
+                    <select id="regDepartment" class="mh-form-select" required>
+                        <option value="">Select department</option>
+                        <option value="ICE">ICE</option>
+                        <option value="IPE">IPE</option>
+                        <option value="IPG">IPG</option>
+                        <option value="ISW">ISW</option>
+                        <option value="IIS">IIS</option>
+                        <option value="ICS">ICS</option>
+                        <option value="ISA">ISA</option>
+                        <option value="IDG">IDG</option>
+                        <option value="Non-IDC">Non-IDC</option>
+                    </select>
+                </div>
+
+                <div style="margin: 1.5rem 0;">
+                    <label style="display: flex; align-items: start; gap: 0.5rem; cursor: pointer;">
+                        <input type="checkbox" style="accent-color: var(--mh-accent); margin-top: 0.2rem;" required>
+                        <span style="color: var(--mh-text-secondary); font-size: 0.9rem;">
+                            I agree to the <a href="#" style="color: var(--mh-accent);">Terms of Service</a> 
+                            and <a href="#" style="color: var(--mh-accent);">Privacy Policy</a>
+                        </span>
+                    </label>
+                </div>
+
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="mh-btn mh-btn-gold" style="flex: 1;">
+                        <i class="fas fa-check-circle"></i> COMPLETE REGISTRATION
+                    </button>
+                    <button type="button" class="mh-btn mh-btn-secondary" style="flex: 1;" id="cancelRegister">
+                        CANCEL
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- New Booking Modal -->
+    <div class="modal-overlay" id="newBookingModal">
+        <div class="modal-content" style="max-width: 800px;">
+            <button class="close-modal" id="closeNewBookingModal">&times;</button>
+            
+            <div class="booking-header" style="margin-bottom: 1.5rem;">
+                <h2 class="booking-title">NEW BOOKING</h2>
+                <p class="booking-subtitle">Book a meeting room for your needs</p>
+            </div>
+
+            <form id="newBookingForm">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                    <div class="mh-form-group">
+                        <label class="mh-form-label" for="bookingName">
+                            <i class="fas fa-user"></i> BOOKER NAME
+                        </label>
+                        <input type="text" 
+                               id="bookingName" 
+                               class="mh-form-input" 
+                               placeholder="Enter your name"
+                               required>
+                    </div>
+                    
+                    <div class="mh-form-group">
+                        <label class="mh-form-label" for="bookingDepartment">
+                            <i class="fas fa-building"></i> DEPARTMENT
+                        </label>
+                        <select id="bookingDepartment" class="mh-form-select" required>
+                            <option value="">Select department</option>
+                            <option value="ICE">ICE</option>
+                            <option value="IPE">IPE</option>
+                            <option value="IPG">IPG</option>
+                            <option value="ISW">ISW</option>
+                            <option value="IIS">IIS</option>
+                            <option value="ICS">ICS</option>
+                            <option value="ISA">ISA</option>
+                            <option value="IDG">IDG</option>
+                            <option value="Non-IDC">Non-IDC</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                    <div class="mh-form-group">
+                        <label class="mh-form-label" for="bookingRoom">
+                            <i class="fas fa-door-closed"></i> SELECT ROOM
+                        </label>
+                        <select id="bookingRoom" class="mh-form-select" required>
+                            <option value="">Select a room...</option>
+                            <option value="1">Canang 6</option>
+                            <option value="2">Canang 5</option>
+                            <option value="3">ICE Huddle Room 1</option>
+                            <option value="4">ICE Huddle Room 2</option>
+                            <option value="5">Canang 4</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mh-form-group">
+                        <label class="mh-form-label" for="bookingDate">
+                            <i class="fas fa-calendar"></i> DATE
+                        </label>
+                        <input type="date" 
+                               id="bookingDate" 
+                               class="mh-form-input" 
+                               required>
+                    </div>
+                </div>
+                
+                <!-- Flexible Time Selection -->
+                <div class="flex-time-container">
+                    <div class="time-input-wrapper" data-label="Start">
+                        <label class="mh-form-label" for="startTime">
+                            <i class="fas fa-clock"></i> START TIME
+                        </label>
+                        <input type="time" 
+                               id="startTime" 
+                               class="mh-form-input" 
+                               min="08:00" 
+                               max="18:00" 
+                               step="900"
+                               value="09:00"
+                               required>
+                    </div>
+                    
+                    <div class="time-input-wrapper" data-label="End">
+                        <label class="mh-form-label" for="endTime">
+                            <i class="fas fa-clock"></i> END TIME
+                        </label>
+                        <input type="time" 
+                               id="endTime" 
+                               class="mh-form-input" 
+                               min="08:00" 
+                               max="18:00" 
+                               step="900"
+                               value="10:00"
+                               required>
+                    </div>
+                </div>
+                
+                <div class="duration-display">
+                    Duration: <span id="durationDisplay">1 hour</span>
+                </div>
+                
+                <!-- Conflict Warning -->
+                <div class="conflict-warning" id="conflictWarning">
+                    <h4><i class="fas fa-exclamation-triangle"></i> TIME CONFLICT DETECTED</h4>
+                    <p id="conflictDetails" style="color: var(--mh-text-secondary); font-size: 0.9rem;">
+                        The selected time conflicts with an existing booking.
+                    </p>
+                </div>
+
+                <div class="mh-form-group">
+                    <label class="mh-form-label" for="bookingPurpose">
+                        <i class="fas fa-comment"></i> MEETING PURPOSE
+                    </label>
+                    <textarea id="bookingPurpose" 
+                              class="mh-form-textarea" 
+                              placeholder="Enter meeting purpose..."
+                              required></textarea>
+                </div>
+
+                <div class="mh-form-group">
+                    <label class="mh-form-label" for="bookingAttendees">
+                        <i class="fas fa-users"></i> NUMBER OF ATTENDEES
+                    </label>
+                    <input type="number" 
+                           id="bookingAttendees" 
+                           class="mh-form-input" 
+                           min="1" 
+                           max="20" 
+                           placeholder="Enter number of attendees"
+                           required>
+                </div>
+
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="button" class="mh-btn mh-btn-secondary" id="checkAvailabilityBtn" style="flex: 1;">
+                        <i class="fas fa-search"></i> CHECK AVAILABILITY
+                    </button>
+                    <button type="submit" class="mh-btn mh-btn-gold" style="flex: 1;" id="submitBookingBtn">
+                        <i class="fas fa-calendar-plus"></i> SUBMIT BOOKING
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div class="hero-banner" id="loginPage">
+        <header class="main-header">
+            <div class="logo">
+                <img src="https://i.imgur.com/XMAL0dq.jpeg" alt="ICE Suite Logo" class="logo-img">
+                <span class="logo-text">ICE SUITE</span>
+            </div>
+            <div class="datetime-container">
+                <div class="date-display" id="current-date">Loading date...</div>
+                <div class="time-display" id="current-time">Loading time...</div>
+            </div>
+        </header>
+
+        <div class="hero-content">
+            <div class="booking-container">
+                <div class="booking-header">
+                    <h2 class="booking-title">ICE ROOM BOOKING</h2>
+                    <p class="booking-subtitle">Reserve meeting rooms and workspaces seamlessly</p>
+                </div>
+
+                <!-- Login Form -->
+                <form id="loginForm">
+                    <div class="mh-form-group">
+                        <label class="mh-form-label" for="username">
+                            <i class="fas fa-user"></i> USERNAME
+                        </label>
+                        <input type="text" 
+                               id="username" 
+                               class="mh-form-input" 
+                               placeholder="Enter your username"
+                               required>
+                    </div>
+
+                    <div class="mh-form-group">
+                        <label class="mh-form-label" for="password">
+                            <i class="fas fa-lock"></i> PASSWORD
+                        </label>
+                        <input type="password" 
+                               id="password" 
+                               class="mh-form-input" 
+                               placeholder="Enter your password"
+                               required>
+                    </div>
+
+                    <div class="form-actions">
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox" style="accent-color: var(--mh-accent);">
+                            <span style="color: var(--mh-text-secondary); font-size: 0.9rem;">Remember me</span>
+                        </label>
+                        <a href="#" style="color: var(--mh-accent); text-decoration: none; font-size: 0.9rem;">
+                            Forgot password?
+                        </a>
+                    </div>
+
+                    <button type="submit" class="mh-btn mh-btn-primary" style="width: 100%; margin-top: 1.5rem;">
+                        <i class="fas fa-key"></i> SIGN IN
+                    </button>
+
+                    <div class="divider">
+                        <span>NEW TO ICE SUITE?</span>
+                    </div>
+
+                    <div class="auth-actions">
+                        <button type="button" class="mh-btn mh-btn-secondary" id="showRegister">
+                            <i class="fas fa-user-plus"></i> CREATE ACCOUNT
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard (Initially Hidden) -->
+    <div class="dashboard" id="dashboard">
+        <header class="dashboard-header">
+            <div class="logo">
+                <img src="https://i.imgur.com/XMAL0dq.jpeg" alt="ICE Suite Logo" class="logo-img">
+                <span class="welcome-message" id="welcomeMessage">Welcome to ICE Suite</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 2rem;">
+                <div class="datetime-container">
+                    <div class="date-display" id="dashboard-date">Loading date...</div>
+                    <div class="time-display" id="dashboard-time">Loading time...</div>
+                </div>
+                <button class="mh-btn mh-btn-secondary" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> LOGOUT
+                </button>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <!-- Dashboard Tabs -->
+            <div class="dashboard-tabs" id="dashboardTabs">
+                <!-- Tabs will be dynamically generated based on user role -->
+            </div>
+
+            <!-- User Dashboard (Regular User) -->
+            <div id="userDashboard" class="dashboard-content">
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3><i class="fas fa-door-open" style="color: var(--mh-success); margin-right: 0.5rem;"></i> Available Rooms</h3>
+                        <p class="stat-value" id="availableRoomsCount">5</p>
+                        <p class="stat-label">Currently vacant</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3><i class="fas fa-calendar-check" style="color: var(--mh-accent); margin-right: 0.5rem;"></i> My Bookings</h3>
+                        <p class="stat-value" id="myBookingsCount">0</p>
+                        <p class="stat-label">Active reservations</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3><i class="fas fa-clock" style="color: var(--mh-gold); margin-right: 0.5rem;"></i> Upcoming</h3>
+                        <p class="stat-value" id="upcomingCount">0</p>
+                        <p class="stat-label">Today's meetings</p>
+                    </div>
+                </div>
+
+                <!-- Tab Contents for User -->
+                <div id="userTabContents">
+                    <!-- Calendar Tab -->
+                    <div id="calendarTab" class="tab-content active">
+                        <div class="calendar-container">
+                            <div class="calendar-header">
+                                <div class="calendar-nav">
+                                    <button class="mh-btn mh-btn-secondary" id="prevMonth">
+                                        <i class="fas fa-chevron-left"></i>
+                                    </button>
+                                    <h2 class="current-month" id="currentMonth">February 2024</h2>
+                                    <button class="mh-btn mh-btn-secondary" id="nextMonth">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                                <button class="mh-btn mh-btn-gold" id="goToday">
+                                    <i class="fas fa-calendar-day"></i> TODAY
+                                </button>
+                            </div>
+                            
+                            <div class="calendar-grid" id="calendar">
+                                <!-- Calendar will be generated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- New Booking Tab -->
+                    <div id="newBookingTab" class="tab-content">
+                        <div class="booking-form-container">
+                            <h2 style="margin-bottom: 1rem;"><i class="fas fa-calendar-plus"></i> NEW BOOKING</h2>
+                            <p style="color: var(--mh-text-secondary); margin-bottom: 2rem;">Book a meeting room for your needs</p>
+                            
+                            <div style="text-align: center; padding: 3rem;">
+                                <i class="fas fa-calendar-plus" style="font-size: 4rem; color: var(--mh-gold); margin-bottom: 1.5rem;"></i>
+                                <h3 style="margin-bottom: 1rem;">CREATE NEW BOOKING</h3>
+                                <p style="color: var(--mh-text-secondary); margin-bottom: 2rem;">
+                                    Click the button below to open the booking form
+                                </p>
+                                <button class="mh-btn mh-btn-gold" id="openNewBookingBtn">
+                                    <i class="fas fa-plus-circle"></i> OPEN BOOKING FORM
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Manage Bookings Tab -->
+                    <div id="manageBookingsTab" class="tab-content">
+                        <div style="margin-bottom: 2rem;">
+                            <h2 style="margin-bottom: 0.5rem;">MANAGE MY BOOKINGS</h2>
+                            <p style="color: var(--mh-text-secondary);">View and manage your existing reservations</p>
+                        </div>
+                        
+                        <div style="background: var(--mh-deep); border: 1px solid var(--mh-border); border-radius: 8px; padding: 1.5rem;">
+                            <h3 style="margin-bottom: 1rem; color: var(--mh-text);">
+                                <i class="fas fa-list"></i> Booking History
+                            </h3>
+                            <table class="bookings-table">
+                                <thead>
+                                    <tr>
+                                        <th>Room</th>
+                                        <th>Date</th>
+                                        <th>Time Slot</th>
+                                        <th>Purpose</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="myBookingsTable">
+                                    <!-- Will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                            <div id="noBookingsMessage" style="text-align: center; padding: 3rem; color: var(--mh-text-secondary); display: none;">
+                                <i class="fas fa-calendar-times" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                                <h4>No Bookings Found</h4>
+                                <p>You haven't made any bookings yet.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Dashboard -->
+            <div id="adminDashboard" class="dashboard-content" style="display: none;">
+                <!-- Stats Grid (Admin) -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3><i class="fas fa-door-open" style="color: var(--mh-success); margin-right: 0.5rem;"></i> Available Rooms</h3>
+                        <p class="stat-value" id="adminAvailableRoomsCount">5</p>
+                        <p class="stat-label">Currently vacant</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3><i class="fas fa-calendar-check" style="color: var(--mh-accent); margin-right: 0.5rem;"></i> Today's Bookings</h3>
+                        <p class="stat-value" id="adminTodayBookingsCount">0</p>
+                        <p class="stat-label">Active reservations</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3><i class="fas fa-users" style="color: var(--mh-gold); margin-right: 0.5rem;"></i> Total Users</h3>
+                        <p class="stat-value" id="adminTotalUsersCount">0</p>
+                        <p class="stat-label">Registered users</p>
+                    </div>
+                </div>
+
+                <!-- Tab Contents for Admin -->
+                <div id="adminTabContents">
+                    <!-- Calendar Tab (Admin) -->
+                    <div id="adminCalendarTab" class="tab-content active">
+                        <div class="calendar-container">
+                            <div class="calendar-header">
+                                <div class="calendar-nav">
+                                    <button class="mh-btn mh-btn-secondary" id="adminPrevMonth">
+                                        <i class="fas fa-chevron-left"></i>
+                                    </button>
+                                    <h2 class="current-month" id="adminCurrentMonth">February 2024</h2>
+                                    <button class="mh-btn mh-btn-secondary" id="adminNextMonth">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                                <button class="mh-btn mh-btn-gold" id="adminGoToday">
+                                    <i class="fas fa-calendar-day"></i> TODAY
+                                </button>
+                            </div>
+                            
+                            <div class="calendar-grid" id="adminCalendar">
+                                <!-- Calendar will be generated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Manage Bookings Tab (New Admin Feature) -->
+                    <div id="manageAdminBookingsTab" class="tab-content">
+                        <div style="margin-bottom: 2rem;">
+                            <h2 style="margin-bottom: 0.5rem;">MANAGE BOOKINGS</h2>
+                            <p style="color: var(--mh-text-secondary);">Approve or reject user booking submissions</p>
+                        </div>
+
+                        <!-- Booking Management Actions -->
+                        <div class="user-management-actions">
+                            <button class="mh-btn mh-btn-success" id="refreshBookingsBtn">
+                                <i class="fas fa-sync-alt"></i> REFRESH BOOKINGS
+                            </button>
+                        </div>
+
+                        <!-- Pending Bookings List -->
+                        <div style="background: var(--mh-deep); border: 1px solid var(--mh-border); border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem;">
+                            <h3 style="margin-bottom: 1rem; color: var(--mh-text);">
+                                <i class="fas fa-clock"></i> PENDING APPROVAL
+                            </h3>
+                            <div id="pendingBookingsList">
+                                <!-- Pending bookings will be populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <!-- All Bookings Table -->
+                        <div style="background: var(--mh-deep); border: 1px solid var(--mh-border); border-radius: 8px; padding: 1.5rem;">
+                            <h3 style="margin-bottom: 1rem; color: var(--mh-text);">
+                                <i class="fas fa-list"></i> ALL BOOKINGS
+                            </h3>
+                            <table class="bookings-table">
+                                <thead>
+                                    <tr>
+                                        <th>Room</th>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Booked By</th>
+                                        <th>Department</th>
+                                        <th>Purpose</th>
+                                        <th>Attendees</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminBookingsTable">
+                                    <!-- All bookings will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                            <div id="noAdminBookingsMessage" style="text-align: center; padding: 3rem; color: var(--mh-text-secondary); display: none;">
+                                <i class="fas fa-calendar-times" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                                <h4>No Bookings Found</h4>
+                                <p>No bookings have been made yet.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Manage Users Tab -->
+                    <div id="manageUsersTab" class="tab-content">
+                        <div style="margin-bottom: 2rem;">
+                            <h2 style="margin-bottom: 0.5rem;">MANAGE USERS</h2>
+                            <p style="color: var(--mh-text-secondary);">Manage all registered user accounts</p>
+                        </div>
+
+                        <!-- User Management Actions -->
+                        <div class="user-management-actions">
+                            <button class="mh-btn mh-btn-success" id="exportUsersBtn">
+                                <i class="fas fa-file-export"></i> EXPORT USER LIST
+                            </button>
+                            <button class="mh-btn mh-btn-secondary" id="refreshUsersBtn">
+                                <i class="fas fa-sync-alt"></i> REFRESH
+                            </button>
+                        </div>
+
+                        <!-- Users List -->
+                        <div style="background: var(--mh-deep); border: 1px solid var(--mh-border); border-radius: 8px; padding: 1.5rem;">
+                            <h3 style="margin-bottom: 1rem; color: var(--mh-text);">
+                                <i class="fas fa-list"></i> Registered Users
+                            </h3>
+                            <div id="usersList">
+                                <!-- Users will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- View Reports Tab -->
+                    <div id="viewReportsTab" class="tab-content">
+                        <div style="margin-bottom: 2rem;">
+                            <h2 style="margin-bottom: 0.5rem;">VIEW REPORTS</h2>
+                            <p style="color: var(--mh-text-secondary);">System reports and analytics</p>
+                        </div>
+
+                        <div style="background: var(--mh-deep); border: 1px solid var(--mh-border); border-radius: 8px; padding: 2rem;">
+                            <h3 style="margin-bottom: 1.5rem; color: var(--mh-text);">
+                                <i class="fas fa-chart-bar"></i> Booking Analytics
+                            </h3>
+                            
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                                <div style="background: rgba(29, 43, 78, 0.5); padding: 1.5rem; border-radius: 8px;">
+                                    <h4 style="color: var(--mh-text-secondary); margin-bottom: 0.5rem;">Most Booked Room</h4>
+                                    <p style="font-size: 1.5rem; font-weight: 700; color: var(--mh-text);" id="mostBookedRoom">Canang 6</p>
+                                </div>
+                                <div style="background: rgba(29, 43, 78, 0.5); padding: 1.5rem; border-radius: 8px;">
+                                    <h4 style="color: var(--mh-text-secondary); margin-bottom: 0.5rem;">Busiest Day</h4>
+                                    <p style="font-size: 1.5rem; font-weight: 700; color: var(--mh-text);" id="busiestDay">Wednesday</p>
+                                </div>
+                                <div style="background: rgba(29, 43, 78, 0.5); padding: 1.5rem; border-radius: 8px;">
+                                    <h4 style="color: var(--mh-text-secondary); margin-bottom: 0.5rem;">Total Bookings</h4>
+                                    <p style="font-size: 1.5rem; font-weight: 700; color: var(--mh-text);" id="totalBookingsCount">15</p>
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 2rem;">
+                                <h4 style="color: var(--mh-text); margin-bottom: 1rem;">Monthly Booking Trend</h4>
+                                <div style="background: rgba(29, 43, 78, 0.5); padding: 2rem; border-radius: 8px; text-align: center;">
+                                    <p style="color: var(--mh-text-secondary);">Booking analytics chart would appear here</p>
+                                    <p style="font-size: 3rem; color: var(--mh-accent); margin: 1rem 0;"><i class="fas fa-chart-line"></i></p>
+                                    <p style="color: var(--mh-text-secondary); font-size: 0.9rem;">
+                                        In a full implementation, this would show interactive charts
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity (Admin Only) -->
+                <div class="recent-activity" id="adminRecentActivity">
+                    <h3 style="margin-bottom: 1rem; color: var(--mh-text);">
+                        <i class="fas fa-history"></i> RECENT ACTIVITY
+                    </h3>
+                    <div id="recentActivityList">
+                        <!-- Activities will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create animated background elements
+        function createBackgroundElements() {
+            const container = document.getElementById('background-elements');
+            
+            // Clear existing elements
+            container.innerHTML = '';
+            
+            // Create floating elements
+            for (let i = 0; i < 20; i++) {
+                const element = document.createElement('div');
+                element.classList.add('floating-element');
+                
+                // Randomly assign shape
+                const shapeType = Math.floor(Math.random() * 3);
+                if (shapeType === 0) {
+                    element.classList.add('floating-circle');
+                } else if (shapeType === 1) {
+                    element.classList.add('floating-square');
+                } else {
+                    element.classList.add('floating-hexagon');
+                }
+                
+                const size = Math.random() * 50 + 30;
+                element.style.width = `${size}px`;
+                element.style.height = `${size}px`;
+                element.style.left = `${Math.random() * 100}%`;
+                element.style.top = `${Math.random() * 100}%`;
+                element.style.animationDuration = `${Math.random() * 40 + 20}s`;
+                element.style.animationDelay = `${Math.random() * 10}s`;
+                element.style.opacity = Math.random() * 0.12 + 0.03;
+                
+                container.appendChild(element);
+            }
+            
+            // Create data streams
+            for (let i = 0; i < 12; i++) {
+                const stream = document.createElement('div');
+                stream.classList.add('data-stream');
+                stream.style.left = `${Math.random() * 100}%`;
+                stream.style.animationDelay = `${Math.random() * 3}s`;
+                stream.style.animationDuration = `${Math.random() * 5 + 3}s`;
+                
+                container.appendChild(stream);
+            }
+        }
+        
+        // Update date and time in real-time
+        function updateDateTime() {
+            const now = new Date();
+            
+            // Format date
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+            const dateString = now.toLocaleDateString('en-US', options);
+            
+            // Format time
+            let hours = now.getHours();
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+            const seconds = now.getSeconds().toString().padStart(2, '0');
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12;
+            hours = hours ? hours : 12; // the hour '0' should be '12'
+            
+            const timeString = `${hours}:${minutes}:${seconds} ${ampm}`;
+            
+            // Update all date/time displays
+            document.getElementById('current-date').textContent = dateString;
+            document.getElementById('current-time').textContent = timeString;
+            document.getElementById('dashboard-date').textContent = dateString;
+            document.getElementById('dashboard-time').textContent = timeString;
+        }
+        
+        // Notification System
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 1rem 1.5rem;
+                background: ${type === 'success' ? 'var(--mh-success)' : 
+                           type === 'error' ? 'var(--mh-error)' : 
+                           type === 'warning' ? 'var(--mh-warning)' : 'var(--mh-medium)'};
+                color: var(--mh-text);
+                border-radius: 4px;
+                border-left: 4px solid ${type === 'success' ? '#4CAF50' : 
+                                   type === 'error' ? '#f44336' : 
+                                   type === 'warning' ? '#FF9800' : 'var(--mh-accent)'};
+                z-index: 1000;
+                animation: slideInRight 0.3s ease, fadeOut 0.3s ease 2.7s forwards;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+                font-family: 'Rajdhani', sans-serif;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+            `;
+            
+            const icon = type === 'success' ? 'fa-check-circle' :
+                        type === 'error' ? 'fa-exclamation-circle' :
+                        type === 'warning' ? 'fa-exclamation-triangle' : 'fa-info-circle';
+            
+            notification.innerHTML = `
+                <i class="fas ${icon}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Add animation keyframes
+            const style = document.createElement('style');
+            if (!document.querySelector('#notification-styles')) {
+                style.id = 'notification-styles';
+                style.textContent = `
+                    @keyframes slideInRight {
+                        from {
+                            transform: translateX(100%);
+                            opacity: 0;
+                        }
+                        to {
+                            transform: translateX(0);
+                            opacity: 1;
+                        }
+                    }
+                    @keyframes fadeOut {
+                        to {
+                            opacity: 0;
+                            transform: translateX(100%);
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+            
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 3000);
+        }
+
+        // Data storage
+        let users = JSON.parse(localStorage.getItem('iceSuite_users')) || [
+            {
+                id: 1,
+                username: 'admin',
+                password: 'admin123',
+                name: 'Administrator',
+                email: 'admin@company.com',
+                department: 'ICE',
+                role: 'admin',
+                status: 'active',
+                createdAt: new Date().toISOString(),
+                lastLogin: null
+            },
+            {
+                id: 2,
+                username: 'user1',
+                password: 'user123',
+                name: 'John Doe',
+                email: 'john@company.com',
+                department: 'IPE',
+                role: 'user',
+                status: 'active',
+                createdAt: new Date().toISOString(),
+                lastLogin: null
+            },
+            {
+                id: 3,
+                username: 'user2',
+                password: 'user123',
+                name: 'Jane Smith',
+                email: 'jane@company.com',
+                department: 'IPG',
+                role: 'user',
+                status: 'active',
+                createdAt: new Date().toISOString(),
+                lastLogin: null
+            }
+        ];
+
+        // Room data
+        let rooms = [
+            { id: 1, name: 'Canang 6', capacity: 10, status: 'available' },
+            { id: 2, name: 'Canang 5', capacity: 8, status: 'available' },
+            { id: 3, name: 'ICE Huddle Room 1', capacity: 6, status: 'available' },
+            { id: 4, name: 'ICE Huddle Room 2', capacity: 6, status: 'available' },
+            { id: 5, name: 'Canang 4', capacity: 12, status: 'available' }
+        ];
+
+        // Booking data
+        let bookings = JSON.parse(localStorage.getItem('iceSuite_bookings')) || [
+            {
+                id: 1,
+                roomId: 1,
+                roomName: 'Canang 6',
+                userId: 'user1',
+                userName: 'John Doe',
+                userDepartment: 'IPE',
+                date: new Date().toISOString().split('T')[0],
+                startTime: '10:00',
+                endTime: '11:00',
+                purpose: 'Team Meeting',
+                attendees: 5,
+                status: 'approved',
+                createdAt: new Date().toISOString()
+            },
+            {
+                id: 2,
+                roomId: 3,
+                roomName: 'ICE Huddle Room 1',
+                userId: 'user2',
+                userName: 'Jane Smith',
+                userDepartment: 'IPG',
+                date: new Date().toISOString().split('T')[0],
+                startTime: '14:00',
+                endTime: '15:30',
+                purpose: 'Client Presentation',
+                attendees: 4,
+                status: 'approved',
+                createdAt: new Date().toISOString()
+            },
+            {
+                id: 3,
+                roomId: 2,
+                roomName: 'Canang 5',
+                userId: 'user1',
+                userName: 'John Doe',
+                userDepartment: 'IPE',
+                date: new Date(Date.now() + 86400000).toISOString().split('T')[0],
+                startTime: '09:00',
+                endTime: '10:30',
+                purpose: 'Project Review',
+                attendees: 6,
+                status: 'pending',
+                createdAt: new Date().toISOString()
+            },
+            {
+                id: 4,
+                roomId: 4,
+                roomName: 'ICE Huddle Room 2',
+                userId: 'user2',
+                userName: 'Jane Smith',
+                userDepartment: 'IPG',
+                date: new Date(Date.now() + 172800000).toISOString().split('T')[0],
+                startTime: '13:00',
+                endTime: '14:00',
+                purpose: 'Training Session',
+                attendees: 5,
+                status: 'pending',
+                createdAt: new Date().toISOString()
+            }
+        ];
+
+        // Activity log
+        let activities = JSON.parse(localStorage.getItem('iceSuite_activities')) || [
+            {
+                id: 1,
+                message: 'System initialized',
+                type: 'info',
+                timestamp: new Date().toISOString()
+            },
+            {
+                id: 2,
+                message: 'User John Doe logged in',
+                type: 'success',
+                timestamp: new Date(Date.now() - 3600000).toISOString()
+            },
+            {
+                id: 3,
+                message: 'Booking created for Canang 6',
+                type: 'info',
+                timestamp: new Date(Date.now() - 7200000).toISOString()
+            }
+        ];
+
+        let currentUser = null;
+        let currentMonth = new Date().getMonth();
+        let currentYear = new Date().getFullYear();
+        let adminCurrentMonth = new Date().getMonth();
+        let adminCurrentYear = new Date().getFullYear();
+
+        // Utility functions
+        function timeToMinutes(timeStr) {
+            const [hours, minutes] = timeStr.split(':').map(Number);
+            return hours * 60 + minutes;
+        }
+
+        function minutesToTime(minutes) {
+            const hours = Math.floor(minutes / 60);
+            const mins = minutes % 60;
+            return `${hours.toString().padStart(2, '0')}:${mins.toString().padStart(2, '0')}`;
+        }
+
+        function calculateDuration(startTime, endTime) {
+            const start = timeToMinutes(startTime);
+            const end = timeToMinutes(endTime);
+            const duration = end - start;
+            
+            if (duration <= 0) return 'Invalid';
+            
+            const hours = Math.floor(duration / 60);
+            const minutes = duration % 60;
+            
+            if (hours === 0) return `${minutes} minutes`;
+            if (minutes === 0) return `${hours} hour${hours > 1 ? 's' : ''}`;
+            return `${hours}h ${minutes}m`;
+        }
+
+        function checkTimeConflict(roomId, date, startTime, endTime, excludeBookingId = null) {
+            const startMinutes = timeToMinutes(startTime);
+            const endMinutes = timeToMinutes(endTime);
+            
+            // Validate time range
+            if (endMinutes <= startMinutes) {
+                return { conflict: true, message: 'End time must be after start time' };
+            }
+            
+            if (endMinutes - startMinutes < 30) {
+                return { conflict: true, message: 'Minimum booking duration is 30 minutes' };
+            }
+            
+            // Check for conflicts with existing bookings
+            const conflictingBookings = bookings.filter(booking => {
+                if (booking.roomId !== roomId || booking.date !== date) return false;
+                if (excludeBookingId && booking.id === excludeBookingId) return false;
+                if (booking.status !== 'approved') return false;
+                
+                const bookingStart = timeToMinutes(booking.startTime);
+                const bookingEnd = timeToMinutes(booking.endTime);
+                
+                // Check for overlap
+                return !(endMinutes <= bookingStart || startMinutes >= bookingEnd);
+            });
+            
+            if (conflictingBookings.length > 0) {
+                const conflict = conflictingBookings[0];
+                return { 
+                    conflict: true, 
+                    message: `Conflicts with ${conflict.userName}'s booking (${conflict.startTime} - ${conflict.endTime})` 
+                };
+            }
+            
+            return { conflict: false, message: '' };
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', { 
+                weekday: 'short', 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric' 
+            });
+        }
+
+        function formatTime(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleTimeString('en-US', {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function formatDateTime(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleString('en-US', {
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function addActivity(message, type = 'info') {
+            const activity = {
+                id: activities.length ? Math.max(...activities.map(a => a.id)) + 1 : 1,
+                message,
+                type,
+                timestamp: new Date().toISOString()
+            };
+            
+            activities.unshift(activity);
+            localStorage.setItem('iceSuite_activities', JSON.stringify(activities));
+            
+            // Update admin activity list if visible
+            if (currentUser && currentUser.role === 'admin') {
+                renderRecentActivity();
+            }
+            
+            return activity;
+        }
+
+        // Calendar functions
+        function generateCalendar(month, year, containerId, isAdmin = false) {
+            const calendar = document.getElementById(containerId);
+            const currentMonthElement = document.getElementById(isAdmin ? 'adminCurrentMonth' : 'currentMonth');
+            
+            // Clear existing calendar
+            calendar.innerHTML = '';
+            
+            // Set month title
+            const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+                               'July', 'August', 'September', 'October', 'November', 'December'];
+            currentMonthElement.textContent = `${monthNames[month]} ${year}`;
+            
+            // Create day headers
+            const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            dayNames.forEach(day => {
+                const dayHeader = document.createElement('div');
+                dayHeader.className = 'calendar-day-header';
+                dayHeader.textContent = day;
+                calendar.appendChild(dayHeader);
+            });
+            
+            // Get first day of month
+            const firstDay = new Date(year, month, 1);
+            const startingDay = firstDay.getDay();
+            
+            // Get last day of month
+            const lastDay = new Date(year, month + 1, 0);
+            const totalDays = lastDay.getDate();
+            
+            // Get last day of previous month
+            const prevMonthLastDay = new Date(year, month, 0).getDate();
+            
+            // Add previous month days
+            for (let i = startingDay - 1; i >= 0; i--) {
+                const day = document.createElement('div');
+                day.className = 'calendar-day other-month';
+                day.innerHTML = `<div class="day-number">${prevMonthLastDay - i}</div>`;
+                calendar.appendChild(day);
+            }
+            
+            // Add current month days
+            const today = new Date();
+            const isToday = (day) => {
+                return day === today.getDate() && 
+                       month === today.getMonth() && 
+                       year === today.getFullYear();
+            };
+            
+            for (let day = 1; day <= totalDays; day++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+                const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                dayElement.dataset.date = dateStr;
+                
+                if (isToday(day)) {
+                    dayElement.classList.add('today');
+                }
+                
+                // Get bookings for this day
+                let dayBookings = [];
+                if (isAdmin) {
+                    // Admin sees all bookings
+                    dayBookings = bookings.filter(b => b.date === dateStr);
+                } else {
+                    // User sees only approved bookings
+                    dayBookings = bookings.filter(b => b.date === dateStr && b.status === 'approved');
+                }
+                
+                // Create booking display
+                let bookingHtml = '';
+                if (dayBookings.length > 0) {
+                    bookingHtml = dayBookings.map(booking => {
+                        let statusColor = 'var(--mh-success)'; // approved
+                        if (booking.status === 'pending') statusColor = 'var(--mh-warning)';
+                        if (booking.status === 'rejected') statusColor = 'var(--mh-error)';
+                        if (booking.status === 'cancelled') statusColor = '#999';
+                        
+                        return `
+                            <div class="event" style="background: ${statusColor};" 
+                                 title="${booking.roomName}: ${booking.userName} (${booking.startTime}-${booking.endTime})">
+                                ${booking.startTime}
+                            </div>
+                        `;
+                    }).join('');
+                }
+                
+                dayElement.innerHTML = `
+                    <div class="day-number">${day}</div>
+                    <div class="day-events">
+                        ${bookingHtml}
+                    </div>
+                `;
+                
+                calendar.appendChild(dayElement);
+            }
+            
+            // Add next month days to complete grid
+            const totalCells = 42;
+            const cellsUsed = startingDay + totalDays;
+            const nextMonthDays = totalCells - cellsUsed;
+            
+            for (let day = 1; day <= nextMonthDays; day++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day other-month';
+                dayElement.innerHTML = `<div class="day-number">${day}</div>`;
+                calendar.appendChild(dayElement);
+            }
+        }
+
+        // Admin Booking Management Functions
+        function renderPendingBookings() {
+            const pendingList = document.getElementById('pendingBookingsList');
+            pendingList.innerHTML = '';
+            
+            const pendingBookings = bookings.filter(b => b.status === 'pending');
+            
+            if (pendingBookings.length === 0) {
+                pendingList.innerHTML = `
+                    <div style="text-align: center; padding: 2rem; color: var(--mh-text-secondary);">
+                        <i class="fas fa-check-circle" style="font-size: 3rem; margin-bottom: 1rem; color: var(--mh-success);"></i>
+                        <h4>No Pending Bookings</h4>
+                        <p>All bookings have been processed.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            pendingBookings.forEach(booking => {
+                const bookingCard = document.createElement('div');
+                bookingCard.className = 'user-card';
+                bookingCard.style.background = 'rgba(240, 173, 78, 0.05)';
+                bookingCard.style.borderColor = 'var(--mh-warning)';
+                
+                bookingCard.innerHTML = `
+                    <div class="user-info">
+                        <h4>${booking.roomName} - ${formatDate(booking.date)}</h4>
+                        <div class="user-meta">
+                            <span><i class="fas fa-user"></i> ${booking.userName}</span>
+                            <span><i class="fas fa-building"></i> ${booking.userDepartment}</span>
+                            <span><i class="fas fa-clock"></i> ${booking.startTime} - ${booking.endTime}</span>
+                            <span><i class="fas fa-users"></i> ${booking.attendees} attendees</span>
+                        </div>
+                        <div class="user-meta" style="margin-top: 0.5rem;">
+                            <span><i class="fas fa-comment"></i> ${booking.purpose}</span>
+                        </div>
+                    </div>
+                    <div class="user-actions">
+                        <button class="action-btn view-btn" onclick="approveBooking(${booking.id})">
+                            <i class="fas fa-check"></i> Approve
+                        </button>
+                        <button class="action-btn delete-btn" onclick="rejectBooking(${booking.id})">
+                            <i class="fas fa-times"></i> Reject
+                        </button>
+                    </div>
+                `;
+                
+                pendingList.appendChild(bookingCard);
+            });
+        }
+
+        function renderAdminBookingsTable() {
+            const table = document.getElementById('adminBookingsTable');
+            const noBookingsMessage = document.getElementById('noAdminBookingsMessage');
+            
+            // Sort by date and time (newest first)
+            const sortedBookings = [...bookings].sort((a, b) => 
+                new Date(b.date + ' ' + b.startTime) - new Date(a.date + ' ' + a.startTime)
+            );
+            
+            if (sortedBookings.length === 0) {
+                table.innerHTML = '';
+                noBookingsMessage.style.display = 'block';
+                return;
+            }
+            
+            noBookingsMessage.style.display = 'none';
+            
+            table.innerHTML = sortedBookings.map(booking => {
+                let statusClass = 'status-pending';
+                let statusText = booking.status.toUpperCase();
+                
+                if (booking.status === 'approved') {
+                    statusClass = 'status-approved';
+                } else if (booking.status === 'rejected') {
+                    statusClass = 'status-rejected';
+                } else if (booking.status === 'cancelled') {
+                    statusClass = 'status-cancelled';
+                }
+                
+                return `
+                    <tr>
+                        <td>${booking.roomName}</td>
+                        <td>${formatDate(booking.date)}</td>
+                        <td>${booking.startTime} - ${booking.endTime}</td>
+                        <td>${booking.userName}</td>
+                        <td>${booking.userDepartment}</td>
+                        <td>${booking.purpose}</td>
+                        <td>${booking.attendees}</td>
+                        <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                        <td>
+                            <div style="display: flex; gap: 0.5rem;">
+                                ${booking.status === 'pending' ? `
+                                    <button class="mh-btn mh-btn-success" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;" 
+                                            onclick="approveBooking(${booking.id})">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                    <button class="mh-btn mh-btn-danger" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;" 
+                                            onclick="rejectBooking(${booking.id})">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                ` : ''}
+                                <button class="mh-btn mh-btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;" 
+                                        onclick="cancelBookingAdmin(${booking.id})" 
+                                        ${booking.status === 'cancelled' ? 'disabled style="opacity: 0.5; cursor: not-allowed;"' : ''}>
+                                    <i class="fas fa-ban"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function approveBooking(bookingId) {
+            const booking = bookings.find(b => b.id === bookingId);
+            if (!booking) return;
+            
+            if (confirm(`Approve booking for ${booking.roomName} on ${formatDate(booking.date)}?`)) {
+                booking.status = 'approved';
+                localStorage.setItem('iceSuite_bookings', JSON.stringify(bookings));
+                
+                // Add activity
+                addActivity(`Booking for ${booking.roomName} approved by ${currentUser.name}`, 'success');
+                
+                // Update UI
+                renderPendingBookings();
+                renderAdminBookingsTable();
+                updateDashboardStats();
+                generateCalendar(adminCurrentMonth, adminCurrentYear, 'adminCalendar', true);
+                showNotification('Booking approved successfully', 'success');
+            }
+        }
+
+        function rejectBooking(bookingId) {
+            const booking = bookings.find(b => b.id === bookingId);
+            if (!booking) return;
+            
+            if (confirm(`Reject booking for ${booking.roomName} on ${formatDate(booking.date)}?`)) {
+                booking.status = 'rejected';
+                localStorage.setItem('iceSuite_bookings', JSON.stringify(bookings));
+                
+                // Add activity
+                addActivity(`Booking for ${booking.roomName} rejected by ${currentUser.name}`, 'error');
+                
+                // Update UI
+                renderPendingBookings();
+                renderAdminBookingsTable();
+                updateDashboardStats();
+                showNotification('Booking rejected', 'info');
+            }
+        }
+
+        function cancelBookingAdmin(bookingId) {
+            const booking = bookings.find(b => b.id === bookingId);
+            if (!booking) return;
+            
+            if (confirm(`Cancel booking for ${booking.roomName} on ${formatDate(booking.date)}?`)) {
+                booking.status = 'cancelled';
+                localStorage.setItem('iceSuite_bookings', JSON.stringify(bookings));
+                
+                // Add activity
+                addActivity(`Booking for ${booking.roomName} cancelled by admin ${currentUser.name}`, 'warning');
+                
+                // Update UI
+                renderPendingBookings();
+                renderAdminBookingsTable();
+                updateDashboardStats();
+                generateCalendar(adminCurrentMonth, adminCurrentYear, 'adminCalendar', true);
+                showNotification('Booking cancelled', 'warning');
+            }
+        }
+
+        // User management functions
+        function renderUsersList() {
+            const usersList = document.getElementById('usersList');
+            usersList.innerHTML = '';
+            
+            if (users.length === 0) {
+                usersList.innerHTML = `
+                    <div style="text-align: center; padding: 2rem; color: var(--mh-text-secondary);">
+                        <i class="fas fa-users-slash" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <h4>No Users Found</h4>
+                        <p>No users have registered yet.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            users.forEach(user => {
+                const userCard = document.createElement('div');
+                userCard.className = 'user-card';
+                
+                // Format last login
+                let lastLoginText = 'Never logged in';
+                if (user.lastLogin) {
+                    lastLoginText = formatDateTime(user.lastLogin);
+                }
+                
+                // Format created date
+                const createdDate = formatDate(user.createdAt);
+                
+                userCard.innerHTML = `
+                    <div class="user-info">
+                        <h4>${user.name} 
+                            <span class="status-badge status-${user.status}" style="margin-left: 0.5rem;">
+                                ${user.role.toUpperCase()}
+                            </span>
+                        </h4>
+                        <div class="user-meta">
+                            <span><i class="fas fa-user"></i> @${user.username}</span>
+                            <span><i class="fas fa-envelope"></i> ${user.email}</span>
+                            <span><i class="fas fa-building"></i> ${user.department}</span>
+                        </div>
+                        <div class="user-meta" style="margin-top: 0.5rem;">
+                            <span><i class="fas fa-calendar-plus"></i> Created: ${createdDate}</span>
+                            <span><i class="fas fa-sign-in-alt"></i> Last login: ${lastLoginText}</span>
+                        </div>
+                    </div>
+                    <div class="user-actions">
+                        <button class="action-btn view-btn" onclick="viewUserProfile(${user.id})" ${user.id === currentUser.id ? 'disabled style="opacity: 0.5;"' : ''}>
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                        <button class="action-btn delete-btn" onclick="deleteUser(${user.id})" ${user.id === currentUser.id ? 'disabled style="opacity: 0.5;"' : ''}>
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </div>
+                `;
+                
+                usersList.appendChild(userCard);
+            });
+        }
+
+        function viewUserProfile(userId) {
+            const user = users.find(u => u.id === userId);
+            if (!user) return;
+            
+            // Format dates
+            const createdDate = formatDateTime(user.createdAt);
+            let lastLoginText = 'Never logged in';
+            if (user.lastLogin) {
+                lastLoginText = formatDateTime(user.lastLogin);
+            }
+            
+            // Get user's bookings
+            const userBookings = bookings.filter(b => b.userId === user.username);
+            
+            // Show profile in a modal (simplified for this example)
+            showNotification(`Viewing profile: ${user.name} (${userBookings.length} bookings)`, 'info');
+        }
+
+        function deleteUser(userId) {
+            const user = users.find(u => u.id === userId);
+            if (!user) return;
+            
+            // Prevent self-deletion
+            if (user.id === currentUser.id) {
+                showNotification('You cannot delete your own account', 'error');
+                return;
+            }
+            
+            // Check if user has active bookings
+            const userBookings = bookings.filter(b => b.userId === user.username && b.status !== 'cancelled');
+            
+            if (userBookings.length > 0) {
+                showNotification(`Cannot delete user with ${userBookings.length} active bookings`, 'error');
+                return;
+            }
+            
+            if (confirm(`Are you sure you want to delete ${user.name}? This action cannot be undone.`)) {
+                // Remove user from array
+                users = users.filter(u => u.id !== userId);
+                localStorage.setItem('iceSuite_users', JSON.stringify(users));
+                
+                // Add activity
+                addActivity(`User ${user.name} deleted by admin`, 'error');
+                
+                renderUsersList();
+                updateDashboardStats();
+                showNotification(`User ${user.name} deleted successfully`, 'success');
+            }
+        }
+
+        function exportUsersToCSV() {
+            // Create CSV content
+            let csv = 'Name,Username,Email,Department,Role,Status,Created At,Last Login\n';
+            
+            users.forEach(user => {
+                const createdDate = new Date(user.createdAt).toLocaleDateString('en-US');
+                const lastLogin = user.lastLogin ? new Date(user.lastLogin).toLocaleDateString('en-US') : 'Never';
+                
+                csv += `"${user.name}","${user.username}","${user.email}","${user.department}","${user.role}","${user.status}","${createdDate}","${lastLogin}"\n`;
+            });
+            
+            // Create download link
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `ice_users_${new Date().toISOString().split('T')[0]}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+            
+            // Add activity
+            addActivity('User list exported to CSV', 'info');
+            
+            showNotification('User list exported successfully', 'success');
+        }
+
+        // Booking functions
+        function renderMyBookings() {
+            const table = document.getElementById('myBookingsTable');
+            const noBookingsMessage = document.getElementById('noBookingsMessage');
+            
+            if (!currentUser) return;
+            
+            const userBookings = bookings.filter(b => b.userId === currentUser.username);
+            
+            if (userBookings.length === 0) {
+                table.innerHTML = '';
+                noBookingsMessage.style.display = 'block';
+                return;
+            }
+            
+            noBookingsMessage.style.display = 'none';
+            
+            // Sort by date and time (newest first)
+            userBookings.sort((a, b) => new Date(b.date + ' ' + b.startTime) - new Date(a.date + ' ' + a.startTime));
+            
+            table.innerHTML = userBookings.map(booking => {
+                let statusClass = 'status-approved';
+                if (booking.status === 'pending') statusClass = 'status-pending';
+                if (booking.status === 'rejected') statusClass = 'status-rejected';
+                if (booking.status === 'cancelled') statusClass = 'status-cancelled';
+                
+                // Check if booking is in the past
+                const bookingDate = new Date(booking.date);
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                const isPast = bookingDate < today;
+                
+                return `
+                    <tr>
+                        <td>${booking.roomName}</td>
+                        <td>${formatDate(booking.date)}</td>
+                        <td>${booking.startTime} - ${booking.endTime}</td>
+                        <td>${booking.purpose}</td>
+                        <td><span class="status-badge ${statusClass}">${booking.status.toUpperCase()}</span></td>
+                        <td>
+                            <button class="mh-btn mh-btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;" 
+                                    onclick="cancelBooking(${booking.id})" 
+                                    ${(booking.status !== 'pending' && booking.status !== 'approved') || isPast ? 'disabled style="opacity: 0.5; cursor: not-allowed;"' : ''}>
+                                Cancel
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+            
+            // Update stats
+            updateUserStats();
+        }
+
+        function cancelBooking(bookingId) {
+            const booking = bookings.find(b => b.id === bookingId);
+            if (!booking) return;
+            
+            if (confirm('Are you sure you want to cancel this booking?')) {
+                booking.status = 'cancelled';
+                localStorage.setItem('iceSuite_bookings', JSON.stringify(bookings));
+                
+                // Add activity
+                addActivity(`Booking for ${booking.roomName} cancelled by ${currentUser.name}`, 'warning');
+                
+                renderMyBookings();
+                updateDashboardStats();
+                generateCalendar(currentMonth, currentYear, 'calendar', false);
+                showNotification('Booking cancelled successfully', 'success');
+            }
+        }
+
+        function createNewBooking(bookingData) {
+            // Check for time conflict
+            const conflict = checkTimeConflict(bookingData.roomId, bookingData.date, bookingData.startTime, bookingData.endTime);
+            if (conflict.conflict) {
+                showNotification(conflict.message, 'error');
+                return { success: false, message: conflict.message };
+            }
+            
+            // Get room name
+            const room = rooms.find(r => r.id === bookingData.roomId);
+            const roomName = room ? room.name : 'Unknown Room';
+            
+            // Create new booking
+            const newBooking = {
+                id: bookings.length ? Math.max(...bookings.map(b => b.id)) + 1 : 1,
+                roomId: bookingData.roomId,
+                roomName: roomName,
+                userId: currentUser.username,
+                userName: bookingData.bookerName || currentUser.name,
+                userDepartment: bookingData.department || currentUser.department,
+                date: bookingData.date,
+                startTime: bookingData.startTime,
+                endTime: bookingData.endTime,
+                purpose: bookingData.purpose,
+                attendees: bookingData.attendees,
+                status: 'pending',
+                createdAt: new Date().toISOString()
+            };
+            
+            bookings.push(newBooking);
+            localStorage.setItem('iceSuite_bookings', JSON.stringify(bookings));
+            
+            // Add activity
+            addActivity(`New booking created for ${roomName} by ${currentUser.name}`, 'info');
+            
+            return { success: true, booking: newBooking };
+        }
+
+        // Dashboard functions
+        function updateDashboardStats() {
+            const today = new Date().toISOString().split('T')[0];
+            
+            // User stats
+            if (currentUser && currentUser.role === 'user') {
+                const myBookings = bookings.filter(b => b.userId === currentUser.username && b.status !== 'cancelled');
+                const upcomingBookings = bookings.filter(b => 
+                    b.userId === currentUser.username && 
+                    b.date === today && 
+                    b.status === 'approved'
+                );
+                
+                document.getElementById('myBookingsCount').textContent = myBookings.length;
+                document.getElementById('upcomingCount').textContent = upcomingBookings.length;
+                document.getElementById('availableRoomsCount').textContent = rooms.length;
+            }
+            
+            // Admin stats
+            if (currentUser && currentUser.role === 'admin') {
+                const todayBookings = bookings.filter(b => b.date === today && b.status === 'approved');
+                const availableRooms = rooms.length;
+                
+                document.getElementById('adminTodayBookingsCount').textContent = todayBookings.length;
+                document.getElementById('adminAvailableRoomsCount').textContent = availableRooms;
+                document.getElementById('adminTotalUsersCount').textContent = users.length;
+                
+                // Update report stats
+                if (bookings.length > 0) {
+                    // Find most booked room
+                    const roomCounts = {};
+                    bookings.forEach(b => {
+                        if (b.status === 'approved') {
+                            roomCounts[b.roomName] = (roomCounts[b.roomName] || 0) + 1;
+                        }
+                    });
+                    
+                    let mostBookedRoom = 'None';
+                    let maxCount = 0;
+                    Object.entries(roomCounts).forEach(([room, count]) => {
+                        if (count > maxCount) {
+                            maxCount = count;
+                            mostBookedRoom = room;
+                        }
+                    });
+                    
+                    document.getElementById('mostBookedRoom').textContent = mostBookedRoom;
+                    document.getElementById('totalBookingsCount').textContent = bookings.filter(b => b.status === 'approved').length;
+                    
+                    // Find busiest day (simplified)
+                    const dayCounts = {};
+                    bookings.forEach(b => {
+                        if (b.status === 'approved') {
+                            const date = new Date(b.date);
+                            const day = date.getDay();
+                            dayCounts[day] = (dayCounts[day] || 0) + 1;
+                        }
+                    });
+                    
+                    const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+                    let busiestDay = 'None';
+                    let maxDayCount = 0;
+                    Object.entries(dayCounts).forEach(([day, count]) => {
+                        if (count > maxDayCount) {
+                            maxDayCount = count;
+                            busiestDay = dayNames[parseInt(day)];
+                        }
+                    });
+                    
+                    document.getElementById('busiestDay').textContent = busiestDay;
+                }
+            }
+        }
+
+        function updateUserStats() {
+            if (!currentUser) return;
+            
+            const myBookings = bookings.filter(b => b.userId === currentUser.username && b.status !== 'cancelled');
+            const today = new Date().toISOString().split('T')[0];
+            const upcomingBookings = bookings.filter(b => 
+                b.userId === currentUser.username && 
+                b.date === today && 
+                b.status === 'approved'
+            );
+            
+            document.getElementById('myBookingsCount').textContent = myBookings.length;
+            document.getElementById('upcomingCount').textContent = upcomingBookings.length;
+        }
+
+        function renderRecentActivity() {
+            const activityList = document.getElementById('recentActivityList');
+            activityList.innerHTML = '';
+            
+            // Show only recent activities
+            const recentActivities = activities.slice(0, 10);
+            
+            if (recentActivities.length === 0) {
+                activityList.innerHTML = `
+                    <div style="text-align: center; padding: 2rem; color: var(--mh-text-secondary);">
+                        <i class="fas fa-history" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <h4>No Recent Activity</h4>
+                        <p>No activities recorded yet.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            recentActivities.forEach(activity => {
+                const activityItem = document.createElement('div');
+                activityItem.className = 'activity-item';
+                
+                const icon = activity.type === 'success' ? 'fa-check-circle' :
+                            activity.type === 'warning' ? 'fa-exclamation-triangle' :
+                            activity.type === 'error' ? 'fa-times-circle' : 'fa-info-circle';
+                
+                const iconColor = activity.type === 'success' ? 'var(--mh-success)' :
+                                activity.type === 'warning' ? 'var(--mh-warning)' :
+                                activity.type === 'error' ? 'var(--mh-error)' : 'var(--mh-accent)';
+                
+                activityItem.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <i class="fas ${icon}" style="color: ${iconColor};"></i>
+                        <span>${activity.message}</span>
+                    </div>
+                    <span class="activity-timestamp">${formatDateTime(activity.timestamp)}</span>
+                `;
+                
+                activityList.appendChild(activityItem);
+            });
+        }
+
+        // Setup dashboard based on user role
+        function setupDashboard(user) {
+            const userDashboard = document.getElementById('userDashboard');
+            const adminDashboard = document.getElementById('adminDashboard');
+            const dashboardTabs = document.getElementById('dashboardTabs');
+            
+            if (user.role === 'admin') {
+                // Admin dashboard
+                userDashboard.style.display = 'none';
+                adminDashboard.style.display = 'block';
+                
+                // Setup admin tabs
+                dashboardTabs.innerHTML = `
+                    <button class="tab-btn active" data-tab="adminCalendarTab">
+                        <i class="fas fa-calendar"></i> CALENDAR
+                    </button>
+                    <button class="tab-btn" data-tab="manageAdminBookingsTab">
+                        <i class="fas fa-calendar-check"></i> MANAGE BOOKINGS
+                    </button>
+                    <button class="tab-btn" data-tab="manageUsersTab">
+                        <i class="fas fa-users"></i> MANAGE USERS
+                    </button>
+                    <button class="tab-btn" data-tab="viewReportsTab">
+                        <i class="fas fa-chart-bar"></i> VIEW REPORTS
+                    </button>
+                `;
+                
+                // Initialize admin calendar
+                generateCalendar(adminCurrentMonth, adminCurrentYear, 'adminCalendar', true);
+                
+                // Initialize admin booking management
+                renderPendingBookings();
+                renderAdminBookingsTable();
+                
+                // Initialize user management
+                renderUsersList();
+                
+                // Initialize recent activity
+                renderRecentActivity();
+                
+                // Set initial active tab
+                switchTab('adminCalendarTab');
+                
+            } else {
+                // User dashboard
+                userDashboard.style.display = 'block';
+                adminDashboard.style.display = 'none';
+                
+                // Setup user tabs
+                dashboardTabs.innerHTML = `
+                    <button class="tab-btn active" data-tab="calendarTab">
+                        <i class="fas fa-calendar"></i> CALENDAR
+                    </button>
+                    <button class="tab-btn" data-tab="newBookingTab">
+                        <i class="fas fa-calendar-plus"></i> NEW BOOKING
+                    </button>
+                    <button class="tab-btn" data-tab="manageBookingsTab">
+                        <i class="fas fa-list"></i> MANAGE BOOKINGS
+                    </button>
+                `;
+                
+                // Initialize user calendar
+                generateCalendar(currentMonth, currentYear, 'calendar', false);
+                
+                // Initialize my bookings
+                renderMyBookings();
+                
+                // Set initial active tab
+                switchTab('calendarTab');
+            }
+            
+            // Update stats
+            updateDashboardStats();
+        }
+
+        function switchTab(tabName) {
+            // Get all tab contents based on user role
+            let tabContents;
+            if (currentUser.role === 'admin') {
+                tabContents = document.querySelectorAll('#adminTabContents .tab-content');
+            } else {
+                tabContents = document.querySelectorAll('#userTabContents .tab-content');
+            }
+            
+            // Hide all tab contents
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            const selectedTab = document.getElementById(tabName);
+            if (selectedTab) {
+                selectedTab.classList.add('active');
+            }
+            
+            // Update tab buttons
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.tab === tabName) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        // Registration functions
+        function registerUser(userData) {
+            // Check if username already exists
+            if (users.some(u => u.username === userData.username)) {
+                return { success: false, message: 'Username already exists' };
+            }
+            
+            // Check if email already exists
+            if (users.some(u => u.email === userData.email)) {
+                return { success: false, message: 'Email already registered' };
+            }
+            
+            // Create new user
+            const newUser = {
+                id: users.length ? Math.max(...users.map(u => u.id)) + 1 : 1,
+                ...userData,
+                role: 'user',
+                status: 'active',
+                createdAt: new Date().toISOString(),
+                lastLogin: null
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('iceSuite_users', JSON.stringify(users));
+            
+            // Add activity
+            addActivity(`New user registered: ${userData.name}`, 'success');
+            
+            return { success: true, user: newUser };
+        }
+
+        // Login functions
+        function login(username, password) {
+            const user = users.find(u => u.username === username && u.password === password);
+            
+            if (!user) {
+                return { success: false, message: 'Invalid credentials' };
+            }
+            
+            if (user.status === 'suspended') {
+                return { success: false, message: 'Your account has been suspended. Please contact administrator.' };
+            }
+            
+            // Update last login
+            user.lastLogin = new Date().toISOString();
+            localStorage.setItem('iceSuite_users', JSON.stringify(users));
+            
+            // Save current user
+            currentUser = user;
+            localStorage.setItem('iceSuite_currentUser', JSON.stringify(user));
+            
+            return { success: true, user: user };
+        }
+
+        function showDashboard(user) {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('dashboard').classList.add('active');
+            
+            if (user.role === 'admin') {
+                document.getElementById('welcomeMessage').textContent = `Welcome, ${user.name} (Admin)`;
+            } else {
+                document.getElementById('welcomeMessage').textContent = `Welcome, ${user.name}`;
+            }
+            
+            // Setup dashboard based on role
+            setupDashboard(user);
+            
+            // Add login activity
+            addActivity(`User ${user.name} logged in`, 'success');
+            
+            showNotification(`Welcome back, ${user.name}!`, 'success');
+        }
+
+        function logout() {
+            // Add logout activity
+            if (currentUser) {
+                addActivity(`User ${currentUser.name} logged out`, 'info');
+            }
+            
+            currentUser = null;
+            localStorage.removeItem('iceSuite_currentUser');
+            
+            document.getElementById('dashboard').classList.remove('active');
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            
+            showNotification('Successfully logged out', 'info');
+        }
+
+        // Modal functions
+        function showRegisterModal() {
+            document.getElementById('registerModal').classList.add('active');
+        }
+
+        function closeRegisterModal() {
+            document.getElementById('registerModal').classList.remove('active');
+        }
+
+        function showNewBookingModal() {
+            // Set default date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('bookingDate').value = today;
+            document.getElementById('bookingDate').min = today;
+            
+            // Set default times
+            document.getElementById('startTime').value = '09:00';
+            document.getElementById('endTime').value = '10:00';
+            updateDurationDisplay();
+            
+            // Clear form
+            document.getElementById('bookingName').value = currentUser.name;
+            document.getElementById('bookingDepartment').value = currentUser.department;
+            document.getElementById('bookingPurpose').value = '';
+            document.getElementById('bookingAttendees').value = '';
+            document.getElementById('conflictWarning').classList.remove('show');
+            
+            document.getElementById('newBookingModal').classList.add('active');
+        }
+
+        function closeNewBookingModal() {
+            document.getElementById('newBookingModal').classList.remove('active');
+        }
+
+        function updateDurationDisplay() {
+            const startTime = document.getElementById('startTime').value;
+            const endTime = document.getElementById('endTime').value;
+            const duration = calculateDuration(startTime, endTime);
+            document.getElementById('durationDisplay').textContent = duration;
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            createBackgroundElements();
+            updateDateTime();
+            
+            // Update time every second
+            setInterval(updateDateTime, 1000);
+            
+            // Login form submission
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                
+                if (!username || !password) {
+                    showNotification('Please enter username and password', 'warning');
+                    return;
+                }
+                
+                const result = login(username, password);
+                
+                if (!result.success) {
+                    showNotification(result.message, 'error');
+                    return;
+                }
+                
+                showDashboard(result.user);
+            });
+            
+            // Create Account button
+            document.getElementById('showRegister').addEventListener('click', showRegisterModal);
+            
+            // Close registration modal buttons
+            document.getElementById('closeRegisterModal').addEventListener('click', closeRegisterModal);
+            document.getElementById('cancelRegister').addEventListener('click', closeRegisterModal);
+            
+            // Registration form submission
+            document.getElementById('registerForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('regName').value.trim();
+                const email = document.getElementById('regEmail').value.trim();
+                const username = document.getElementById('regUsername').value.trim();
+                const password = document.getElementById('regPassword').value;
+                const confirmPassword = document.getElementById('regConfirmPassword').value;
+                const department = document.getElementById('regDepartment').value;
+                
+                // Validation
+                if (!name || !email || !username || !password || !confirmPassword || !department) {
+                    showNotification('Please fill in all fields', 'warning');
+                    return;
+                }
+                
+                if (password.length < 8) {
+                    showNotification('Password must be at least 8 characters', 'warning');
+                    return;
+                }
+                
+                if (password !== confirmPassword) {
+                    showNotification('Passwords do not match', 'error');
+                    return;
+                }
+                
+                const result = registerUser({
+                    username,
+                    password,
+                    name,
+                    email,
+                    department
+                });
+                
+                if (!result.success) {
+                    showNotification(result.message, 'error');
+                    return;
+                }
+                
+                // Close modal and show success
+                closeRegisterModal();
+                showNotification('Registration successful! You can now sign in.', 'success');
+                
+                // Clear form
+                document.getElementById('registerForm').reset();
+            });
+            
+            // Logout button
+            document.getElementById('logoutBtn').addEventListener('click', logout);
+            
+            // New booking modal
+            document.getElementById('openNewBookingBtn').addEventListener('click', showNewBookingModal);
+            document.getElementById('closeNewBookingModal').addEventListener('click', closeNewBookingModal);
+            
+            // Time input changes
+            document.getElementById('startTime').addEventListener('change', updateDurationDisplay);
+            document.getElementById('endTime').addEventListener('change', updateDurationDisplay);
+            
+            // Check availability button
+            document.getElementById('checkAvailabilityBtn').addEventListener('click', function() {
+                const roomId = parseInt(document.getElementById('bookingRoom').value);
+                const date = document.getElementById('bookingDate').value;
+                const startTime = document.getElementById('startTime').value;
+                const endTime = document.getElementById('endTime').value;
+                
+                if (!roomId || !date) {
+                    showNotification('Please select a room and date first', 'warning');
+                    return;
+                }
+                
+                // Check for time conflict
+                const conflict = checkTimeConflict(roomId, date, startTime, endTime);
+                const conflictWarning = document.getElementById('conflictWarning');
+                
+                if (conflict.conflict) {
+                    // Show conflict warning
+                    conflictWarning.classList.add('show');
+                    document.getElementById('conflictDetails').textContent = conflict.message;
+                    showNotification('Time conflict detected', 'error');
+                } else {
+                    // No conflict
+                    conflictWarning.classList.remove('show');
+                    showNotification('Time slot is available! You can submit your booking.', 'success');
+                }
+            });
+            
+            // New booking form submission
+            document.getElementById('newBookingForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const roomId = parseInt(document.getElementById('bookingRoom').value);
+                const date = document.getElementById('bookingDate').value;
+                const startTime = document.getElementById('startTime').value;
+                const endTime = document.getElementById('endTime').value;
+                const bookerName = document.getElementById('bookingName').value.trim();
+                const department = document.getElementById('bookingDepartment').value;
+                const purpose = document.getElementById('bookingPurpose').value.trim();
+                const attendees = parseInt(document.getElementById('bookingAttendees').value);
+                
+                // Validation
+                if (!roomId) {
+                    showNotification('Please select a room', 'warning');
+                    return;
+                }
+                
+                if (!bookerName) {
+                    showNotification('Please enter your name', 'warning');
+                    return;
+                }
+                
+                if (!purpose) {
+                    showNotification('Please enter meeting purpose', 'warning');
+                    return;
+                }
+                
+                if (!attendees || attendees < 1 || attendees > 20) {
+                    showNotification('Please enter valid number of attendees (1-20)', 'warning');
+                    return;
+                }
+                
+                // Final conflict check before submitting
+                const conflict = checkTimeConflict(roomId, date, startTime, endTime);
+                if (conflict.conflict) {
+                    showNotification(conflict.message, 'error');
+                    return;
+                }
+                
+                // Create new booking
+                const result = createNewBooking({
+                    roomId,
+                    date,
+                    startTime,
+                    endTime,
+                    bookerName,
+                    department,
+                    purpose,
+                    attendees
+                });
+                
+                if (result.success) {
+                    // Close modal and show success
+                    closeNewBookingModal();
+                    showNotification('Booking submitted successfully! Waiting for admin approval.', 'success');
+                    
+                    // Update dashboard
+                    renderMyBookings();
+                    updateDashboardStats();
+                    generateCalendar(currentMonth, currentYear, 'calendar', false);
+                    
+                    // Switch to manage bookings tab
+                    switchTab('manageBookingsTab');
+                }
+            });
+            
+            // Calendar navigation (user)
+            document.getElementById('prevMonth').addEventListener('click', function() {
+                currentMonth--;
+                if (currentMonth < 0) {
+                    currentMonth = 11;
+                    currentYear--;
+                }
+                generateCalendar(currentMonth, currentYear, 'calendar', false);
+            });
+            
+            document.getElementById('nextMonth').addEventListener('click', function() {
+                currentMonth++;
+                if (currentMonth > 11) {
+                    currentMonth = 0;
+                    currentYear++;
+                }
+                generateCalendar(currentMonth, currentYear, 'calendar', false);
+            });
+            
+            document.getElementById('goToday').addEventListener('click', function() {
+                const today = new Date();
+                currentMonth = today.getMonth();
+                currentYear = today.getFullYear();
+                generateCalendar(currentMonth, currentYear, 'calendar', false);
+            });
+            
+            // Calendar navigation (admin)
+            document.getElementById('adminPrevMonth').addEventListener('click', function() {
+                adminCurrentMonth--;
+                if (adminCurrentMonth < 0) {
+                    adminCurrentMonth = 11;
+                    adminCurrentYear--;
+                }
+                generateCalendar(adminCurrentMonth, adminCurrentYear, 'adminCalendar', true);
+            });
+            
+            document.getElementById('adminNextMonth').addEventListener('click', function() {
+                adminCurrentMonth++;
+                if (adminCurrentMonth > 11) {
+                    adminCurrentMonth = 0;
+                    adminCurrentYear++;
+                }
+                generateCalendar(adminCurrentMonth, adminCurrentYear, 'adminCalendar', true);
+            });
+            
+            document.getElementById('adminGoToday').addEventListener('click', function() {
+                const today = new Date();
+                adminCurrentMonth = today.getMonth();
+                adminCurrentYear = today.getFullYear();
+                generateCalendar(adminCurrentMonth, adminCurrentYear, 'adminCalendar', true);
+            });
+            
+            // Admin functions
+            document.getElementById('exportUsersBtn').addEventListener('click', exportUsersToCSV);
+            document.getElementById('refreshUsersBtn').addEventListener('click', renderUsersList);
+            document.getElementById('refreshBookingsBtn').addEventListener('click', function() {
+                renderPendingBookings();
+                renderAdminBookingsTable();
+                showNotification('Bookings refreshed', 'info');
+            });
+            
+            // Tab switching
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('.tab-btn')) {
+                    const tabBtn = e.target.closest('.tab-btn');
+                    const tabName = tabBtn.dataset.tab;
+                    switchTab(tabName);
+                }
+            });
+            
+            // Close modals when clicking outside
+            document.getElementById('registerModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeRegisterModal();
+                }
+            });
+            
+            document.getElementById('newBookingModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeNewBookingModal();
+                }
+            });
+            
+            // Initialize localStorage if needed
+            if (!localStorage.getItem('iceSuite_users')) {
+                localStorage.setItem('iceSuite_users', JSON.stringify(users));
+            }
+            if (!localStorage.getItem('iceSuite_bookings')) {
+                localStorage.setItem('iceSuite_bookings', JSON.stringify(bookings));
+            }
+            if (!localStorage.getItem('iceSuite_activities')) {
+                localStorage.setItem('iceSuite_activities', JSON.stringify(activities));
+            }
+            
+            // Check for existing session
+            const savedUser = localStorage.getItem('iceSuite_currentUser');
+            if (savedUser) {
+                const user = JSON.parse(savedUser);
+                const result = login(user.username, user.password);
+                if (result.success) {
+                    showDashboard(result.user);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
